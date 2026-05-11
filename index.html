@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Tech Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>TECH STORE</h1>
+
+    <nav>
+        <a class="active" onclick="showSection('home', this)">Головна</a>
+        <a onclick="showSection('about', this)">Про нас</a>
+        <a onclick="showSection('products', this)">Товари</a>
+        <a onclick="showSection('contacts', this)">Контакти</a>
+    </nav>
+</header>
+
+<section id="home">
+
+    <div class="hero">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+        <div class="hero-text">
+            <h2>МАГАЗИН ТЕХНІКИ</h2>
+            <button onclick="showSection('products', document.querySelectorAll('nav a')[2])">
+                Перейти до товарів
+            </button>
+        </div>
+    </div>
+
+    <div class="home-info">
+
+        <div class="block">🔥 Найкращі ціни</div>
+        <div class="block">🚚 Швидка доставка</div>
+        <div class="block">🛡 Гарантія 12 місяців</div>
+
+    </div>
+
+    <h2 class="title">Популярні товари</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+            <p>Ігровий ПК</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed">
+            <p>Ігровий ноутбук</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="about">
+
+    <h2>Про нас</h2>
+
+    <div class="info">
+
+        <p>
+            TECH STORE — це сучасний магазин комп’ютерної техніки та ігрового обладнання,
+            який працює по всій Україні з 2018 року.
+        </p>
+
+        <p>
+            Ми спеціалізуємось на збірках ігрових ПК, ноутбуків, периферії та професійного обладнання
+            для геймерів, дизайнерів та програмістів.
+        </p>
+
+        <p>
+            🔧 Кожен ПК проходить перевірку перед відправкою  
+            🚚 Доставка 1–3 дні по всій країні  
+            🛡 Офіційна гарантія 12 місяців  
+        </p>
+
+        <p>
+            Наші клієнти — це не тільки звичайні покупці, але й відомі геймери та стрімери.
+            Наприклад, ігрові збірки у нас замовляли професійні кіберспортсмени та контент-мейкери.
+        </p>
+
+        <p>
+            Серед наших покупців були відомі гравці кіберспорту, включаючи стрімерів рівня 
+            <b>S1mple</b>, які використовують потужні ПК для тренувань та турнірів.
+        </p>
+
+        <p>
+            Ми прагнемо зробити технології доступними для кожного — від новачка до професіонала.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="products">
+
+    <h2>Товари</h2>
+
+    <div class="cards" id="productList"></div>
+
+</section>
+
+<section id="contacts">
+
+    <h2>Контакти</h2>
+
+    <div class="info">
+        <p>📞 +380 99 123 45 67</p>
+        <p>✉ tech@store.com</p>
+    </div>
+
+</section>
+
+<footer>
+    TECH STORE © 2026
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
