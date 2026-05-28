@@ -1,60 +1,258 @@
-let products = [
-    {name:"Ігровий ПК", price:75000, img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7"},
-    {name:"Ігровий ноутбук", price:48000, img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed"},
-    {name:"Клавіатура", price:3500, img:"https://images.unsplash.com/photo-1511467687858-23d96c32e4ae"},
-    {name:"Монітор 4K", price:12000, img:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf"},
-    {name:"Миша", price:1200, img:"https://images.unsplash.com/photo-1527814050087-3793815479db"},
-    {name:"SSD 1TB", price:4000, img:"https://images.unsplash.com/photo-1526401485004-2aa7c8f5a7e5"}
-];
 
-let cart = [];
+/* ================= ЗАВДАННЯ 1 ================= */
 
-function renderProducts(){
+const field = document.getElementById("field");
+const ball = document.getElementById("ball");
 
-    let box = document.getElementById("productList");
+field.addEventListener("click", function(event){
 
-    products.forEach(p=>{
+    let rect = field.getBoundingClientRect();
 
-        let card = document.createElement("div");
-        card.classList.add("card");
+    let x = event.clientX - rect.left - ball.offsetWidth / 2;
+    let y = event.clientY - rect.top - ball.offsetHeight / 2;
 
-        card.innerHTML = `
-            <img src="${p.img}">
-            <p>${p.name}</p>
-            <p>${p.price} ₴</p>
-            <button onclick="addToCart('${p.name}', ${p.price})">У кошик</button>
-        `;
-
-        box.appendChild(card);
-    });
-}
-
-function addToCart(name, price){
-
-    let item = cart.find(i=>i.name===name);
-
-    if(item){
-        item.qty++;
-    }else{
-        cart.push({name, price, qty:1});
+    if(x < 0){
+        x = 0;
     }
 
-    console.log(cart);
-}
+    if(y < 0){
+        y = 0;
+    }
 
-function showSection(id, el){
+    if(x > field.clientWidth - ball.offsetWidth){
+        x = field.clientWidth - ball.offsetWidth;
+    }
 
-    document.querySelectorAll("section").forEach(s=>{
-        s.style.display="none";
+    if(y > field.clientHeight - ball.offsetHeight){
+        y = field.clientHeight - ball.offsetHeight;
+    }
+
+    ball.style.left = x + "px";
+    ball.style.top = y + "px";
+
+});
+
+
+/* ================= ЗАВДАННЯ 2 ================= */
+
+const nameInput = document.getElementById("nameInput");
+const nameError = document.getElementById("nameError");
+
+nameInput.addEventListener("input", function(){
+
+    let value = nameInput.value;
+
+    if(/\d/.test(value)){
+
+        nameError.textContent =
+            "Ім'я не повинно містити цифри!";
+
+    }
+    else if(value.length < 3 || value.length > 20){
+
+        nameError.textContent =
+            "Ім'я повинно містити від 3 до 20 символів!";
+
+    }
+    else{
+
+        nameError.textContent = "";
+
+    }
+
+});
+
+
+/* ================= ЗАВДАННЯ 3 ================= */
+
+const headers =
+    document.querySelectorAll(".accordion-header");
+
+headers.forEach(header => {
+
+    header.addEventListener("click", function(){
+
+        const content = header.nextElementSibling;
+
+        if(content.style.display === "block"){
+
+            content.style.display = "none";
+
+        }
+        else{
+
+            content.style.display = "block";
+
+        }
+
     });
 
-    document.getElementById(id).style.display="block";
+});
 
-    document.querySelectorAll("nav a").forEach(a=>{
-        a.classList.remove("active");
+
+/* ================= ЗАВДАННЯ 4 ================= */
+
+const scrollBtn =
+    document.getElementById("scrollBtn");
+
+window.addEventListener("scroll", function(){
+
+    if(window.scrollY > 300){
+
+        scrollBtn.style.display = "block";
+
+    }
+    else{
+
+        scrollBtn.style.display = "none";
+
+    }
+
+});
+
+scrollBtn.addEventListener("click", function(){
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
 
-    el.classList.add("active");
-}
+});
 
-renderProducts();
+
+/* ================= ЗАВДАННЯ 5 ================= */
+
+const editableText =
+    document.getElementById("editableText");
+
+let isEditing = false;
+
+document.addEventListener("keydown", function(event){
+
+    if(event.ctrlKey && event.key === "e"){
+
+        event.preventDefault();
+
+        if(!isEditing){
+
+            let text = editableText.innerText;
+
+            editableText.innerHTML = `
+                <textarea id="editor">${text}</textarea>
+            `;
+
+            isEditing = true;
+
+        }
+
+    }
+
+    if(event.ctrlKey && event.key === "s"){
+
+        event.preventDefault();
+
+        if(isEditing){
+
+            let newText =
+                document.getElementById("editor").value;
+
+            editableText.innerHTML = newText;
+
+            isEditing = false;
+
+        }
+
+    }
+
+});
+
+
+/* ================= ЗАВДАННЯ 6 ================= */
+
+const table =
+    document.getElementById("myTable");
+
+table.addEventListener("mouseover", function(event){
+
+    if(event.target.tagName === "TD"){
+
+        event.target.style.background = "orange";
+        event.target.style.color = "white";
+
+    }
+
+});
+
+table.addEventListener("mouseout", function(event){
+
+    if(event.target.tagName === "TD"){
+
+        event.target.style.background = "";
+        event.target.style.color = "";
+
+    }
+
+});
+
+
+/* ================= ЗАВДАННЯ 7 ================= */
+
+const countries = [
+    "Україна",
+    "Польща",
+    "Німеччина",
+    "Франція",
+    "Італія",
+    "Іспанія",
+    "Канада",
+    "США",
+    "Японія",
+    "Китай",
+    "Бразилія",
+    "Австралія",
+    "Швеція",
+    "Норвегія",
+    "Фінляндія"
+];
+
+const countryInput =
+    document.getElementById("countryInput");
+
+const suggestions =
+    document.getElementById("suggestions");
+
+countryInput.addEventListener("input", function(){
+
+    let value = this.value.toLowerCase();
+
+    suggestions.innerHTML = "";
+
+    if(value === ""){
+        return;
+    }
+
+    let filtered = countries.filter(country =>
+        country.toLowerCase().startsWith(value)
+    );
+
+    filtered.forEach(country => {
+
+        let div = document.createElement("div");
+
+        div.classList.add("suggestion");
+
+        div.textContent = country;
+
+        div.addEventListener("click", function(){
+
+            countryInput.value = country;
+
+            suggestions.innerHTML = "";
+
+        });
+
+        suggestions.appendChild(div);
+
+    });
+
+});
