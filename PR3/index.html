@@ -1,15 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
-<title>Массивы</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Арканоїд</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<button onclick="task1()">Задание 1</button>
-<button onclick="task2()">Задание 2</button>
-<button onclick="task3()">Задание 3</button>
-<button onclick="task4()">Задание 4</button>
+<h1>🎮 Арканоїд</h1>
+
+<div class="info">
+<span id="score">Бали: 0</span>
+<span id="lives">Життя: 3</span>
+<span id="level">Рівень: 1</span>
+<span id="time">Час: 0</span>
+</div>
+
+<canvas id="gameCanvas" width="900" height="600"></canvas>
+
+<br>
+
+<button id="restartBtn">
+🔄 Почати заново
+</button>
 
 <script src="script.js"></script>
 
