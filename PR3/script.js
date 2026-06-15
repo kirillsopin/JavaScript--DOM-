@@ -1,424 +1,254 @@
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
+const levels = [
 
-const scoreText = document.getElementById("score");
-const livesText = document.getElementById("lives");
-const levelText = document.getElementById("level");
-const timeText = document.getElementById("time");
-const restartBtn = document.getElementById("restartBtn");
+{
+target:"tech",
+text:"Зберіть лише електроніку",
 
+items:[
+{id:1,name:"Ноутбук",category:"tech"},
+{id:2,name:"Яблуко",category:"food"},
+{id:3,name:"Навушники",category:"tech"},
+{id:4,name:"Хліб",category:"food"},
+{id:5,name:"Смартфон",category:"tech"},
+{id:6,name:"Сир",category:"food"}
+]
+
+},
+
+{
+target:"food",
+text:"Зберіть лише їжу",
+
+items:[
+{id:1,name:"Піца",category:"food"},
+{id:2,name:"Монітор",category:"tech"},
+{id:3,name:"Сік",category:"food"},
+{id:4,name:"Клавіатура",category:"tech"},
+{id:5,name:"Бургер",category:"food"},
+{id:6,name:"Телефон",category:"tech"}
+]
+
+},
+
+{
+target:"clothes",
+text:"Зберіть лише одяг",
+
+items:[
+{id:1,name:"Куртка",category:"clothes"},
+{id:2,name:"Футболка",category:"clothes"},
+{id:3,name:"Телевізор",category:"tech"},
+{id:4,name:"Кросівки",category:"clothes"},
+{id:5,name:"Банан",category:"food"},
+{id:6,name:"Штани",category:"clothes"}
+]
+
+}
+
+];
+
+let level = 0;
 let score = 0;
-let lives = 3;
-let level = 1;
-let time = 0;
 
-let gameOver = false;
-let gameWon = false;
+function render() {
 
-const paddle = {
-    width: 150,
-    height: 15,
-    x: 375,
-    y: 560,
-    speed: 10
-};
+$("#items").empty();
 
-const ball = {
-    x: 450,
-    y: 500,
-    radius: 10,
-    dx: 5,
-    dy: -5
-};
+$("#task")
+.text(
+levels[level].text
+);
 
-let rightPressed = false;
-let leftPressed = false;
-let bricks = [];
+$("#basket")
+.find(".item")
+.remove();
 
-document.addEventListener("keydown", e => {
+levels[level]
+.items
+.forEach(item=>{
 
-    if (e.key === "ArrowRight")
-        rightPressed = true;
+$("#items")
+.append(`
 
-    if (e.key === "ArrowLeft")
-        leftPressed = true;
+<div
+class="item"
+draggable="true"
+data-category="${item.category}">
 
-    if (e.key === "r" || e.key === "R")
-        restartGame();
+${item.name}
+
+</div>
+
+`);
 
 });
 
-document.addEventListener("keyup", e => {
+}
 
-    if (e.key === "ArrowRight")
-        rightPressed = false;
+render();
 
-    if (e.key === "ArrowLeft")
-        leftPressed = false;
+$(document).on(
+"dragstart",
+".item",
+function(e){
+
+e.originalEvent
+.dataTransfer
+.setData(
+"element",
+$(this).text()
+);
+
+}
+);
+
+$("#basket").on(
+"dragover",
+function(e){
+
+e.preventDefault();
+
+}
+);
+
+$("#basket").on(
+"drop",
+function(e){
+
+e.preventDefault();
+
+const name =
+e.originalEvent
+.dataTransfer
+.getData(
+"element"
+);
+
+const item =
+$(".item")
+.filter(function(){
+
+return $(this)
+.text()
+===name;
 
 });
 
-setInterval(() => {
+$("#basket")
+.append(
+item
+);
 
-    if (!gameOver && !gameWon) {
+}
+);
 
-        time++;
-        timeText.textContent = "Час: " + time;
+$("#check").on(
+"click",
+function(){
 
-    }
+let ok = true;
 
-}, 1000);
+$("#basket .item")
+.each(function(){
 
-function createLevel(lvl) {
+if(
+$(this)
+.data(
+"category"
+)
+!==levels[level]
+.target
+){
 
-    bricks = [];
+ok = false;
 
-    let rows = lvl;
-    let cols = 8;
-
-    for (let r = 0; r < rows; r++) {
-
-        for (let c = 0; c < cols; c++) {
-
-            let strength = 1;
-
-            if (lvl >= 4 && Math.random() < 0.35)
-                strength = 2;
-
-            if (lvl === 5 && Math.random() < 0.55)
-                strength = 2;
-
-            bricks.push({
-                x: 30 + c * 105,
-                y: 60 + r * 35,
-                width: 95,
-                height: 25,
-                strength: strength,
-                bonus: Math.random() < 0.1
-            });
-
-        }
-    }
-
-    ball.x = 450;
-    ball.y = 500;
-
-    ball.dx = 4 + lvl;
-    ball.dy = -(4 + lvl);
-
-    if (lvl === 5) {
-
-        ball.dx *= 1.8;
-        ball.dy *= 1.8;
-
-    }
-
-    paddle.width = Math.max(60, 150 - lvl * 20);
-
-    levelText.textContent = "Рівень: " + lvl;
 }
 
-function restartGame() {
+});
 
-    score = 0;
-    lives = 3;
-    level = 1;
-    time = 0;
+if(
+$("#basket .item")
+.length===0
+){
 
-    gameOver = false;
-    gameWon = false;
+alert(
+"Кошик порожній"
+);
 
-    scoreText.textContent = "Бали: 0";
-    livesText.textContent = "Життя: 3";
-    levelText.textContent = "Рівень: 1";
-    timeText.textContent = "Час: 0";
+return;
 
-    paddle.x = 375;
-    paddle.width = 150;
-
-    createLevel(1);
-    loop();
 }
 
-restartBtn.addEventListener("click", restartGame);
+if(
+ok
+){
 
-function speedUpBall() {
+score++;
 
-    const maxSpeed = 15;
+$("#score")
+.text(
+score
+);
 
-    if (Math.abs(ball.dx) < maxSpeed)
-        ball.dx *= 1.02;
+level++;
 
-    if (Math.abs(ball.dy) < maxSpeed)
-        ball.dy *= 1.02;
-}
-function drawBall() {
+if(
+level<
+levels.length
+){
 
-    ctx.beginPath();
+$("#level")
+.text(
+level+1
+);
 
-    ctx.arc(
-        ball.x,
-        ball.y,
-        ball.radius,
-        0,
-        Math.PI * 2
-    );
+render();
 
-    ctx.fillStyle = "white";
-    ctx.fill();
-}
+alert(
+"Правильно!"
+);
 
-function drawPaddle() {
-
-    ctx.fillStyle = "lime";
-
-    ctx.fillRect(
-        paddle.x,
-        paddle.y,
-        paddle.width,
-        paddle.height
-    );
 }
 
-function drawBricks() {
+else{
 
-    for (const brick of bricks) {
+alert(
+`Гру завершено
 
-        if (brick.bonus)
-            ctx.fillStyle = "gold";
-        else if (brick.strength === 2)
-            ctx.fillStyle = "red";
-        else
-            ctx.fillStyle = "orange";
+Результат:
+${score}`
+);
 
-        ctx.fillRect(
-            brick.x,
-            brick.y,
-            brick.width,
-            brick.height
-        );
-
-        if (brick.strength === 2) {
-
-            ctx.fillStyle = "white";
-
-            ctx.fillText(
-                "2",
-                brick.x + 40,
-                brick.y + 18
-            );
-        }
-    }
 }
 
-function movePaddle() {
-
-    if (
-        rightPressed &&
-        paddle.x < canvas.width - paddle.width
-    ) {
-        paddle.x += paddle.speed;
-    }
-
-    if (
-        leftPressed &&
-        paddle.x > 0
-    ) {
-        paddle.x -= paddle.speed;
-    }
 }
 
-function moveBall() {
+else{
 
-    ball.x += ball.dx;
-    ball.y += ball.dy;
+alert(
+"Є неправильні товари"
+);
 
-    if (
-        ball.x + ball.radius > canvas.width ||
-        ball.x - ball.radius < 0
-    ) {
-        ball.dx *= -1;
-    }
-
-    if (ball.y - ball.radius < 0) {
-        ball.dy *= -1;
-    }
-
-    if (
-        ball.y + ball.radius >= paddle.y &&
-        ball.x >= paddle.x &&
-        ball.x <= paddle.x + paddle.width
-    ) {
-
-        let hitPoint =
-            (ball.x - (paddle.x + paddle.width / 2))
-            /
-            (paddle.width / 2);
-
-        ball.dx += hitPoint * 2;
-
-        ball.dy = -Math.abs(ball.dy);
-
-        speedUpBall();
-    }
-
-    if (ball.y > canvas.height) {
-
-        lives--;
-
-        livesText.textContent =
-            "Життя: " + lives;
-
-        if (lives <= 0) {
-
-            gameOver = true;
-            return;
-        }
-
-        ball.x = 450;
-        ball.y = 500;
-
-        ball.dx = 4 + level;
-        ball.dy = -(4 + level);
-    }
-}
-function collisionDetection() {
-
-    for (
-        let i = bricks.length - 1;
-        i >= 0;
-        i--
-    ) {
-
-        let b = bricks[i];
-
-        if (
-
-            ball.x > b.x &&
-            ball.x < b.x + b.width &&
-            ball.y > b.y &&
-            ball.y < b.y + b.height
-
-        ) {
-
-            ball.dy *= -1;
-
-            b.strength--;
-
-            if (b.strength <= 0) {
-
-                if (b.bonus)
-                    score += 50;
-                else
-                    score += 10;
-
-                scoreText.textContent =
-                    "Бали: " + score;
-
-                bricks.splice(i, 1);
-            }
-        }
-    }
-
-    if (bricks.length === 0) {
-
-        score += level * 100;
-
-        level++;
-
-        if (level > 5) {
-
-            let best =
-                localStorage.getItem(
-                    "bestScore"
-                ) || 0;
-
-            if (score > best) {
-
-                localStorage.setItem(
-                    "bestScore",
-                    score
-                );
-            }
-
-            gameWon = true;
-        }
-        else {
-
-            createLevel(level);
-        }
-    }
 }
 
-function drawEnd(text,color){
-
-    ctx.fillStyle=color;
-    ctx.font="60px Arial";
-
-    ctx.fillText(
-        text,
-        150,
-        300
-    );
-
-    ctx.font="30px Arial";
-
-    const best =
-        localStorage.getItem("bestScore") || 0;
-
-    ctx.fillText(
-        "Рекорд: " + best,
-        330,
-        360
-    );
-
-    ctx.fillText(
-        "Натисніть кнопку нижче",
-        250,
-        420
-    );
 }
+);
 
-function loop() {
+$("#restart").on(
+"click",
+function(){
 
-    ctx.clearRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
+score=0;
 
-    if (gameOver) {
+level=0;
 
-        drawEnd(
-            "ГРУ ЗАВЕРШЕНО",
-            "red"
-        );
+$("#score")
+.text(0);
 
-        return;
-    }
+$("#level")
+.text(1);
 
-    if (gameWon) {
+render();
 
-        drawEnd(
-            "ВИ ПЕРЕМОГЛИ!",
-            "lime"
-        );
-
-        return;
-    }
-
-    drawBall();
-    drawPaddle();
-    drawBricks();
-
-    movePaddle();
-    moveBall();
-
-    collisionDetection();
-
-    requestAnimationFrame(loop);
 }
-
-createLevel(1);
-loop();
+);
